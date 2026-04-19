@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}网吧管理系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  </head>
+  <body>
+    <div class="shell">
+      {% if current_user.is_authenticated %}
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">NET</span>
+          <div>
+            <strong>网吧管理系统</strong>
+            <small>{{ current_user.display_name }} / {{ "管理员" if current_user.role == "admin" else "收银员" }}</small>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="{{ url_for('cashier.dashboard') }}">前台工作台</a>
+          {% if current_user.role == "admin" %}
+          <a href="{{ url_for('admin.dashboard') }}">经营看板</a>
+          <a href="{{ url_for('admin.members') }}">会员管理</a>
+          <a href="{{ url_for('admin.computers') }}">终端管理</a>
+          <a href="{{ url_for('admin.orders') }}">订单记录</a>
+          <a href="{{ url_for('admin.reports') }}">报表统计</a>
+          <a href="{{ url_for('admin.users') }}">账号管理</a>
+          {% endif %}
+          <a href="{{ url_for('auth.logout') }}">退出登录</a>
+        </nav>
+      </aside>
+      {% endif %}
+      <main class="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-stack">
+              {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

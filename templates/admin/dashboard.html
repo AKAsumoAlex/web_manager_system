@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block title %}经营看板 - 网吧管理系统{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>经营看板</h1>
+    <p>查看当前门店的经营概览、终端状态和最近结算情况。</p>
+  </div>
+</section>
+<section class="stats-grid">
+  <article class="stat-card"><span>会员总数</span><strong>{{ stats.member_count }}</strong></article>
+  <article class="stat-card"><span>当前在机人数</span><strong>{{ stats.active_sessions }}</strong></article>
+  <article class="stat-card"><span>今日开机次数</span><strong>{{ stats.today_sessions }}</strong></article>
+  <article class="stat-card"><span>今日营业额</span><strong>{{ stats.today_revenue }} 元</strong></article>
+</section>
+<section class="two-column">
+  <article class="panel">
+    <h2>终端状态</h2>
+    <div class="meta-grid">
+      <div><span>空闲</span><strong>{{ stats.idle_computers }}</strong></div>
+      <div><span>使用中</span><strong>{{ stats.busy_computers }}</strong></div>
+      <div><span>故障</span><strong>{{ stats.fault_computers }}</strong></div>
+    </div>
+  </article>
+  <article class="panel">
+    <h2>最近结算记录</h2>
+    <table class="table">
+      <thead><tr><th>会员</th><th>终端</th><th>金额</th></tr></thead>
+      <tbody>
+        {% for order in recent_orders %}
+        <tr><td>{{ order.member.name }}</td><td>{{ order.computer.name }}</td><td>{{ order.amount_due }}</td></tr>
+        {% else %}
+        <tr><td colspan="3">暂无结算记录</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+{% endblock %}

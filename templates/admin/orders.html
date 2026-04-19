@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block title %}订单记录 - 网吧管理系统{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>订单记录</h1>
+    <p>查看已完成的下机结算订单。</p>
+  </div>
+</section>
+<section class="panel">
+  <table class="table">
+    <thead><tr><th>会员</th><th>终端</th><th>开始时间</th><th>结束时间</th><th>消费金额</th></tr></thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.member.name }}</td>
+        <td>{{ order.computer.name }}</td>
+        <td>{{ order.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ order.end_time.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ order.amount_due }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">暂无订单。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

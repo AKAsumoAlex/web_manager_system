@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录 - 网吧管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  </head>
+  <body class="login-body">
+    <div class="login-card">
+      <div class="eyebrow">Single Store Demo</div>
+      <h1>网吧管理系统</h1>
+      <p>单店本地部署 Demo，支持管理员与收银前台协同操作。</p>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      <form method="post" class="form-grid">
+        <label>
+          <span>账号</span>
+          <input type="text" name="username" placeholder="admin / cashier" required>
+        </label>
+        <label>
+          <span>密码</span>
+          <input type="password" name="password" placeholder="请输入密码" required>
+        </label>
+        <button class="btn btn-primary" type="submit">登录系统</button>
+      </form>
+      <div class="demo-box">
+        <strong>默认演示账号</strong>
+        <div>管理员：`admin / admin123`</div>
+        <div>收银员：`cashier / cashier123`</div>
+      </div>
+    </div>
+  </body>
+</html>

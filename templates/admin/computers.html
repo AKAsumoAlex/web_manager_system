@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}终端管理 - 网吧管理系统{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>终端管理</h1>
+    <p>维护终端状态，Demo 中状态用于模拟业务流程。</p>
+  </div>
+</section>
+<section class="panel">
+  <table class="table">
+    <thead><tr><th>终端</th><th>区域</th><th>单价</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+      {% for computer in computers %}
+      <tr>
+        <td>{{ computer.name }}</td>
+        <td>{{ computer.area }}</td>
+        <td>{{ computer.hourly_rate }} 元/小时</td>
+        <td>
+          {% if computer.status == "idle" %}空闲{% elif computer.status == "busy" %}使用中{% else %}故障{% endif %}
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('admin.update_computer_status', computer_id=computer.id) }}" class="inline-form">
+            <select name="status">
+              <option value="idle">空闲</option>
+              <option value="busy">使用中</option>
+              <option value="fault">故障</option>
+            </select>
+            <button class="btn" type="submit">更新</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

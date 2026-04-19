@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+{% block title %}前台工作台 - 网吧管理系统{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>前台工作台</h1>
+    <p>完成会员检索、上机开台、当前在机查看、下机结算和快速充值。</p>
+  </div>
+</section>
+<section class="three-column">
+  <article class="panel">
+    <h2>会员开台</h2>
+    <form method="post" action="{{ url_for('cashier.checkin') }}" class="form-grid">
+      <label>
+        <span>手机号或会员卡号</span>
+        <input type="text" name="member_keyword" placeholder="13800000001 / VIP1001" required>
+      </label>
+      <label>
+        <span>选择终端</span>
+        <select name="computer_id" required>
+          {% for computer in idle_computers %}
+          <option value="{{ computer.id }}">{{ computer.name }} - {{ computer.area }} - {{ computer.hourly_rate }}元/小时</option>
+          {% else %}
+          <option value="">暂无空闲终端</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="btn btn-primary" type="submit">确认开台</button>
+    </form>
+  </article>
+  <article class="panel">
+    <h2>快速充值</h2>
+    <form method="post" action="{{ url_for('cashier.recharge') }}" class="form-grid">
+      <label>
+        <span>会员</span>
+        <select name="member_id" required>
+          {% for member in members %}
+          <option value="{{ member.id }}">{{ member.name }} - {{ member.card_number }} - 余额 {{ member.balance }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        <span>充值金额</span>
+        <input type="number" name="amount" min="1" step="1" value="50" required>
+      </label>
+      <button class="btn" type="submit">为会员充值</button>
+    </form>
+  </article>
+  <article class="panel">
+    <h2>会员参考</h2>
+    <div class="member-list">
+      {% for member in members %}
+      <div class="member-chip">
+        <strong>{{ member.name }}</strong>
+        <span>{{ member.phone }}</span>
+        <span>{{ member.card_number }}</span>
+        <span>余额 {{ member.balance }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+<section class="panel">
+  <div class="section-title">
+    <h2>当前在机</h2>
+    <span>{{ active_sessions|length }} 人</span>
+  </div>
+  <table class="table">
+    <thead><tr><th>会员</th><th>终端</th><th>开始时间</th><th>实时金额</th><th>操作</th></tr></thead>
+    <tbody>
+      {% for session in active_sessions %}
+      <tr>
+        <td>{{ session.member.name }}</td>
+        <td>{{ session.computer.name }}</td>
+        <td>{{ session.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ session_amounts[session.id] }} 元</td>
+        <td>
+          <form method="post" action="{{ url_for('cashier.checkout', session_id=session.id) }}">
+            <button class="btn btn-danger" type="submit">下机结算</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">当前没有会员在机。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
